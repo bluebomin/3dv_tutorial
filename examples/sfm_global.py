@@ -1,6 +1,6 @@
 import cv2
 import numpy as np
-import open3d as o3d
+from feature_compat import create_feature
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 from scipy.sparse import lil_matrix
@@ -110,7 +110,7 @@ class SFM():
         return np.array(cam_indices), np.array(point_indices), np.array(points_2d)
 
 def main():
-    img_path = "../bin/data/relief/%02d.jpg"
+    img_path = "../data/relief/%02d.jpg"
     img_resize = 0.25
     f_init, cx_init, cy_init, Z_init, Z_limit = 500, -1, -1, 2, 100
     ba_loss_width = 9
@@ -123,7 +123,7 @@ def main():
     img_descriptors = []
     img_set = []
 
-    detector = cv2.BRISK_create()
+    detector = create_feature('BRISK')
 
     cam = cv2.VideoCapture(img_path)
     h, w = 0, 0

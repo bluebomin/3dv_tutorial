@@ -2,6 +2,8 @@ data/KITTI07/image_0
 slides
 
 __pycache__
+.venv/
+.mplconfig/
 build
 x64
 Debug
@@ -12,3 +14,4 @@ Release
 *.iobj
 *.pdb
 *.ipdb
+examples/*.xyz

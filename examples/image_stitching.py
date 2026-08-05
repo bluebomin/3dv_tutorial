@@ -1,5 +1,6 @@
 import numpy as np
 import cv2 as cv
+from feature_compat import create_feature
 
 # Load two images
 img1 = cv.imread('../data/hill01.jpg')
@@ -7,7 +8,7 @@ img2 = cv.imread('../data/hill02.jpg')
 assert (img1 is not None) and (img2 is not None), 'Cannot read the given images'
 
 # Retrieve matching points
-fdetector = cv.BRISK_create()
+fdetector = create_feature('BRISK')
 keypoints1, descriptors1 = fdetector.detectAndCompute(img1, None)
 keypoints2, descriptors2 = fdetector.detectAndCompute(img2, None)
 

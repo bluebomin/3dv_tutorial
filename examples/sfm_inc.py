@@ -1,9 +1,9 @@
-from pickletools import read_uint1
 from scipy.spatial.transform import Rotation
 from copy import deepcopy
 import cv2
 import numpy as np
 import time
+from feature_compat import create_feature
 
 def get_camera_mat(cam_vec):
     f, cx, cy = cam_vec[0], cam_vec[1], cam_vec[2]
@@ -42,7 +42,7 @@ def isBadPoint(point_3d, camera1, camera2, Z_limit, max_cos_parallax):
 
 
 def main():
-    img_path = "./bin/data/relief/%02d.jpg"
+    img_path = "../data/relief/%02d.jpg"
     img_resize = 0.25
     f_init, cx_init, cy_init, Z_init, Z_limit = 500, -1, -1, 2, 100
     ba_loss_width = 9
@@ -54,7 +54,7 @@ def main():
     img_keypoints = []
     img_descriptors = []
     img_set = []
-    detector = cv2.BRISK_create()
+    detector = create_feature('BRISK')
     cam = cv2.VideoCapture(img_path)
 
     while True:

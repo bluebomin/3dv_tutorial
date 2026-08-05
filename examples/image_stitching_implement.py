@@ -1,5 +1,6 @@
 import numpy as np
 import cv2 as cv
+from feature_compat import create_feature
 import random
 from homography_estimation_implement import getPerspectiveTransform
 from image_warping_implement import warpPerspective2
@@ -43,7 +44,7 @@ if __name__ == '__main__':
     assert (img1 is not None) and (img2 is not None), 'Cannot read the given images'
 
     # Retrieve matching points
-    fdetector = cv.BRISK_create()
+    fdetector = create_feature('BRISK')
     keypoints1, descriptors1 = fdetector.detectAndCompute(img1, None)
     keypoints2, descriptors2 = fdetector.detectAndCompute(img2, None)
 

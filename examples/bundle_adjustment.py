@@ -87,7 +87,7 @@ def main():
     # Load 2D points observed from multiple views
     xs = []
     for i in range(input_num):
-        input = f"../bin/data/image_formation{i}.xyz"
+        input = f"../data/image_formation{i}.xyz"
         x = np.genfromtxt(input, delimiter=" ")
         x = x[:, :2]
         xs.append(x)

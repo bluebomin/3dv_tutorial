@@ -1,6 +1,7 @@
 import numpy as np
 import cv2 as cv
 import time
+from feature_compat import create_feature
 
 # Load two images
 img1 = cv.imread('../data/hill01.jpg')
@@ -10,11 +11,11 @@ assert (img1 is not None) and (img2 is not None), 'Cannot read the given images'
 # Instantiate feature detectors and matchers
 # Note) You can specify options for each detector in its creation function.
 features = [
-    {'name': 'AKAZE',   'detector': cv.AKAZE_create(),               'matcher': cv.DescriptorMatcher_create('BruteForce-Hamming')},
-    {'name': 'BRISK',   'detector': cv.BRISK_create(),               'matcher': cv.DescriptorMatcher_create('BruteForce-Hamming')},
+    {'name': 'AKAZE',   'detector': create_feature('AKAZE'),         'matcher': cv.DescriptorMatcher_create('BruteForce-Hamming')},
+    {'name': 'BRISK',   'detector': create_feature('BRISK'),         'matcher': cv.DescriptorMatcher_create('BruteForce-Hamming')},
     {'name': 'FAST',    'detector': cv.FastFeatureDetector_create(), 'matcher': None}, # No descriptor
     {'name': 'GFTT',    'detector': cv.GFTTDetector_create(),        'matcher': None}, # No descriptor
-    {'name': 'KAZE',    'detector': cv.KAZE_create(),                'matcher': None}, # No descriptor
+    {'name': 'KAZE',    'detector': create_feature('KAZE'),          'matcher': None}, # No descriptor
     {'name': 'MSER',    'detector': cv.MSER_create(),                'matcher': None}, # No descriptor
     {'name': 'ORB',     'detector': cv.ORB_create(),                 'matcher': cv.DescriptorMatcher_create('BruteForce-Hamming')},
     {'name': 'SIFT',    'detector': cv.SIFT_create(),                'matcher': cv.DescriptorMatcher_create('BruteForce')},
