@@ -1,5 +1,6 @@
 import numpy as np
 import cv2 as cv
+from pathlib import Path
 
 def select_img_from_video(video_file, board_pattern, select_all=False, wait_msec=10, wnd_name='Camera Calibration'):
     # Open a video
@@ -55,7 +56,7 @@ def calib_camera_from_chessboard(images, board_pattern, board_cellsize, K=None, 
     return cv.calibrateCamera(obj_points, img_points, gray.shape[::-1], K, dist_coeff, flags=calib_flags)
 
 if __name__ == '__main__':
-    video_file = '../data/chessboard.avi'
+    video_file = Path(__file__).resolve().parent.parent / 'data' / 'chessboard.avi'
     board_pattern = (10, 7)
     board_cellsize = 0.025
 
